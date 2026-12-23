@@ -15,8 +15,10 @@
 ## `> ls ~/projects`
 
 <a href="https://0xjbr.github.io/Cybersecurity-Tools-Library/"><img src="assets/card-Cybersecurity-Tools-Library.svg" width="99%" alt="Cybersecurity Tools Library: hand-picked security tools, labs and courses with search and learning paths"></a>
+<a href="https://0xjbr.github.io/phishing-link-checker/"><img src="assets/card-phishing-link-checker.svg" width="49%" alt="phishing-link-checker: explains why a suspicious link is a trap"></a>
+<a href="https://0xjbr.github.io/ghost-phone/"><img src="assets/card-ghost-phone.svg" width="49%" alt="ghost-phone: privacy steps for iPhone and Android"></a>
+<a href="https://0xjbr.github.io/ghost-pc/"><img src="assets/card-ghost-pc.svg" width="49%" alt="ghost-pc: privacy steps for Windows, macOS and Linux"></a>
 <a href="https://github.com/0xjbr/web-header-audit"><img src="assets/card-web-header-audit.svg" width="49%" alt="web-header-audit: grades a site's headers, cookies and TLS certificate"></a>
-<a href="https://github.com/0xjbr/daily-security-digest"><img src="assets/card-daily-security-digest.svg" width="49%" alt="daily-security-digest: exploited vulnerabilities from CISA, every day"></a>
 
 ## `> ./radar --live`
 

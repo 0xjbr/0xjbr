@@ -154,8 +154,16 @@ def arsenal():
 
 PROJECTS = {
     "Cybersecurity-Tools-Library": ("OSINT", M, "Website", ("Hand-picked security tools, labs and courses, with search,", "filters and learning paths for beginners and pros")),
+    "phishing-link-checker": ("Phishing", G, "Website", ("Explains why a suspicious link", "is a trap, in plain words")),
+    "ghost-phone": ("Ghost", M, "Website", ("Make your iPhone or Android", "say less about you")),
+    "ghost-pc": ("Ghost", G, "Website", ("Privacy steps for Windows,", "macOS and Linux")),
     "web-header-audit": ("Web Security", C, "Python", ("Grades a site's headers, cookies", "and TLS certificate, A to F")),
-    "daily-security-digest": ("Nmap", G, "Python", ("Exploited vulnerabilities from", "CISA, reported every day")),
+}
+
+CARD_ICONS = {
+    **ICONS,
+    "Phishing": '<path d="M8-24V8a14 14 0 0 1-28 0V-2l10 8"/><circle cx="8" cy="-24" r="4"/>',
+    "Ghost": '<path d="M-20 24V-4a20 20 0 0 1 40 0V24l-7-6-6 6-7-6-7 6-6-6Z"/><circle cx="-7" cy="-4" r="2.500"/><circle cx="7" cy="-4" r="2.500"/>',
 }
 
 
@@ -167,7 +175,7 @@ def card(name):
     .ic{{animation:gl 3.5s ease-in-out infinite}}@keyframes gl{{50%{{opacity:.45}}}}"""
     body = (
         f'<rect class="run" x="2" y="2" width="{w - 4}" height="{h - 4}" rx="12" fill="none" stroke="{color}" stroke-width="3" stroke-dasharray="110 {edge - 110}"/>'
-        f'<g class="ic" transform="translate(52 62)" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</g>'
+        f'<g class="ic" transform="translate(52 62)" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{CARD_ICONS[icon]}</g>'
         f'<text x="100" y="50" font-size="21" font-weight="700" fill="{color}">{name}</text>'
         + "".join(f'<text x="100" y="{80 + i * 22}" font-size="15" fill="{T}">{line}</text>' for i, line in enumerate(lines))
         + f'<circle cx="105" cy="138" r="5" fill="{color}"/><text x="118" y="143" font-size="14" fill="{D}">{language}</text>'
