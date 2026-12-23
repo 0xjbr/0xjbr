@@ -6,6 +6,7 @@ on:
     - cron: "7 7 * * *"
     - cron: "37 15 * * *"
   push:
+    branches: [main]
     paths: [art.py, radar.py, ".github/workflows/radar.yml"]
   workflow_dispatch:
 
