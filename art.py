@@ -155,9 +155,11 @@ def arsenal():
 PROJECTS = {
     "Cybersecurity-Tools-Library": ("OSINT", M, "Website", ("Hand-picked security tools, labs and courses, with search,", "filters and learning paths for beginners and pros")),
     "phishing-link-checker": ("Phishing", G, "Website", ("Explains why a suspicious link", "is a trap, in plain words")),
+    "ghost-check": ("Threat Intel", C, "Website", ("See what sites learn about you", "and whether your VPN works")),
     "ghost-phone": ("Ghost", M, "Website", ("Make your iPhone or Android", "say less about you")),
     "ghost-pc": ("Ghost", G, "Website", ("Privacy steps for Windows,", "macOS and Linux")),
     "web-header-audit": ("Web Security", C, "Python", ("Grades a site's headers, cookies", "and TLS certificate, A to F")),
+    "daily-security-digest": ("Nmap", G, "Python", ("Exploited vulnerabilities from", "CISA, reported every day")),
 }
 
 CARD_ICONS = {
