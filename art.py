@@ -153,16 +153,15 @@ def arsenal():
 
 
 PROJECTS = {
-    "osint-toolkit": ("OSINT", G, "Python", ("Usernames, domains, email, phone", "and image metadata, in Arabic")),
+    "Cybersecurity-Tools-Library": ("OSINT", M, "Website", ("Hand-picked security tools, labs and courses, with search,", "filters and learning paths for beginners and pros")),
     "web-header-audit": ("Web Security", C, "Python", ("Grades a site's headers, cookies", "and TLS certificate, A to F")),
-    "data-security-lab": ("Threat Intel", M, "JavaScript", ("Privacy, access review and", "split-export detection labs")),
     "daily-security-digest": ("Nmap", G, "Python", ("Exploited vulnerabilities from", "CISA, reported every day")),
 }
 
 
 def card(name):
     icon, color, language, lines = PROJECTS[name]
-    w, h = 440, 170
+    w, h = (890 if name == "Cybersecurity-Tools-Library" else 440), 170
     edge = 2 * (w + h)
     css = f""".f{{fill:{color};stroke:none}}.run{{animation:run 7s linear infinite}}@keyframes run{{to{{stroke-dashoffset:-{edge}}}}}
     .ic{{animation:gl 3.5s ease-in-out infinite}}@keyframes gl{{50%{{opacity:.45}}}}"""
@@ -172,7 +171,7 @@ def card(name):
         f'<text x="100" y="50" font-size="21" font-weight="700" fill="{color}">{name}</text>'
         + "".join(f'<text x="100" y="{80 + i * 22}" font-size="15" fill="{T}">{line}</text>' for i, line in enumerate(lines))
         + f'<circle cx="105" cy="138" r="5" fill="{color}"/><text x="118" y="143" font-size="14" fill="{D}">{language}</text>'
-        f'<text x="412" y="143" text-anchor="end" font-size="14" fill="{color}">open &gt;</text>'
+        f'<text x="{w - 28}" y="143" text-anchor="end" font-size="14" fill="{color}">open &gt;</text>'
     )
     return svg(w, h, f"{name}: {' '.join(lines)}", css, body)
 

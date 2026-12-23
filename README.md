@@ -4,7 +4,7 @@
 
 <h3>أفكّر كمهاجم، وأبني كمدافع</h3>
 
-<a href="https://x.com/0xjbr"><b>[ X / @0xjbr ]</b></a> &nbsp;·&nbsp; <a href="https://github.com/0xjbr?tab=repositories"><b>[ ~/repos ]</b></a> &nbsp;·&nbsp; <a href="https://github.com/0xjbr/daily-security-digest"><b>[ daily digest ]</b></a>
+<a href="https://x.com/0xjbr"><b>[ X / @0xjbr ]</b></a> &nbsp;·&nbsp; <a href="https://github.com/0xjbr?tab=repositories"><b>[ ~/repos ]</b></a> &nbsp;·&nbsp; <a href="https://0xjbr.github.io/Cybersecurity-Tools-Library/"><b>[ tools library ]</b></a> &nbsp;·&nbsp; <a href="https://github.com/0xjbr/daily-security-digest"><b>[ daily digest ]</b></a>
 
 <img src="assets/terminal.svg" width="100%" alt="Terminal: OSINT investigations, web app security and automation. Authorized targets only.">
 
@@ -14,9 +14,8 @@
 
 ## `> ls ~/projects`
 
-<a href="https://github.com/0xjbr/osint-toolkit"><img src="assets/card-osint-toolkit.svg" width="49%" alt="osint-toolkit: usernames, domains, email, phone and image metadata, in Arabic"></a>
+<a href="https://0xjbr.github.io/Cybersecurity-Tools-Library/"><img src="assets/card-Cybersecurity-Tools-Library.svg" width="99%" alt="Cybersecurity Tools Library: hand-picked security tools, labs and courses with search and learning paths"></a>
 <a href="https://github.com/0xjbr/web-header-audit"><img src="assets/card-web-header-audit.svg" width="49%" alt="web-header-audit: grades a site's headers, cookies and TLS certificate"></a>
-<a href="https://github.com/0xjbr/data-security-lab"><img src="assets/card-data-security-lab.svg" width="49%" alt="data-security-lab: privacy, access review and split-export detection labs"></a>
 <a href="https://github.com/0xjbr/daily-security-digest"><img src="assets/card-daily-security-digest.svg" width="49%" alt="daily-security-digest: exploited vulnerabilities from CISA, every day"></a>
 
 ## `> ./radar --live`
