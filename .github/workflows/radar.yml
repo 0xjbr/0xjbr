@@ -1,0 +1,37 @@
+name: Update threat radar
+
+on:
+  schedule:
+    # 10:07 and 18:37 in Riyadh.
+    - cron: "7 7 * * *"
+    - cron: "37 15 * * *"
+  push:
+    paths: [art.py, radar.py, ".github/workflows/radar.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Riyadh
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 radar.py
+      - name: Commit and push
+        run: |
+          git config user.name "0xjbr"
+          git config user.email "45270893+0xjbr@users.noreply.github.com"
+          git add assets/radar.svg
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "Update threat radar for $(date +%F)"
+          git push
