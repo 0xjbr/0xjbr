@@ -5,13 +5,12 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent / "assets"
 G, C, M, T, D = "#00ff9c", "#00e5ff", "#ff2bd6", "#d7ffe9", "#5f8f86"
 FONT = "font-family:ui-monospace,'Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace"
-STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}.t,.l{opacity:1!important;clip-path:none!important}.rain{opacity:.3;transform:translateY(300px)}}"
 
 
 def svg(w, h, title, css, body):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{title}">'
-        f"<title>{title}</title><style>text{{{FONT}}}{css}{STILL}</style>"
+        f"<title>{title}</title><style>text{{{FONT}}}{css}</style>"
         '<defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/>'
         '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
         f'<clipPath id="card"><rect width="{w}" height="{h}" rx="14"/></clipPath></defs>'
@@ -72,6 +71,23 @@ def header():
 
 def terminal():
     w, rows, css, t, y = 900, [], "", 0.4, 82
+    cycle = 14  # seconds per loop; typing takes about 7
+
+    def at(seconds):
+        return f"{seconds / cycle * 100:.2f}%"
+
+    def appear(cls, start):
+        return (
+            f"@keyframes {cls}{{0%,{at(start)}{{opacity:0}}{at(start + 0.15)},100%{{opacity:1}}}}"
+            f".{cls}{{animation:{cls} {cycle}s infinite}}"
+        )
+
+    def typing(cls, start, dur, steps):
+        return (
+            f"@keyframes {cls}{{0%,{at(start)}{{clip-path:inset(0 100% 0 0);animation-timing-function:steps({steps})}}"
+            f"{at(start + dur)},100%{{clip-path:inset(0 0 0 0)}}}}.{cls}{{animation:{cls} {cycle}s infinite}}"
+        )
+
     script = [
         ("$", "whoami"), ("", "Saud Aljabri (0xjbr) - builder with a hacker mindset"),
         ("$", "cat focus.txt"), ("", "OSINT investigations | web app security | automation"),
@@ -84,20 +100,20 @@ def terminal():
         if kind == "$":
             y += 10 if i else 0
             dur = len(text) * 0.06
-            css += f".p{i}{{opacity:0;animation:on .2s {max(t - 0.3, 0):.2f}s forwards}}.c{i}{{clip-path:inset(0 100% 0 0);animation:ty {dur:.2f}s steps({len(text)}) {t:.2f}s forwards}}"
+            css += appear(f"p{i}", max(t - 0.3, 0)) + typing(f"c{i}", t, dur, len(text))
             rows.append(f'<text x="34" y="{y}" class="p l p{i}">0xjbr@kernel<tspan fill="{C}">:~$</tspan></text><text x="206" y="{y}" class="t c{i}" fill="#fff">{text}</text>')
             t += dur + 0.35
         else:
             color = {"": T, "h": D, "o": G, "w": M}[kind]
-            css += f".c{i}{{opacity:0;animation:on .2s {t:.2f}s forwards}}"
+            css += appear(f"c{i}", t)
             rows.append(f'<text x="34" y="{y}" class="l c{i}" fill="{color}" xml:space="preserve">{text}</text>')
             t += 0.25
         y += 28
     y += 10
-    css += f".end{{opacity:0;animation:on .2s {t:.2f}s forwards}}"
+    css += appear("end", t)
     rows.append(f'<g class="l end"><text x="34" y="{y}" class="p">0xjbr@kernel<tspan fill="{C}">:~$</tspan></text><rect class="cur" x="206" y="{y - 15}" width="10" height="19" fill="{G}"/></g>')
     h = y + 28
-    css += f"text{{font-size:18px}}.p{{fill:{G};font-weight:700}}@keyframes ty{{to{{clip-path:inset(0 0 0 0)}}}}@keyframes on{{to{{opacity:1}}}}.cur{{animation:cur 1s steps(1) infinite}}@keyframes cur{{50%{{opacity:0}}}}"
+    css += f"text{{font-size:18px}}.p{{fill:{G};font-weight:700}}.cur{{animation:cur 1s steps(1) infinite}}@keyframes cur{{50%{{opacity:0}}}}"
     bar = (f'<rect width="{w}" height="44" fill="#0a141a"/><circle cx="28" cy="22" r="7" fill="#ff5f57"/><circle cx="52" cy="22" r="7" fill="#febc2e"/><circle cx="76" cy="22" r="7" fill="#28c840"/>'
            f'<text x="{w // 2}" y="28" text-anchor="middle" style="font-size:15px" fill="{D}">0xjbr@kernel: ~/recon</text>')
     return svg(w, h, "Terminal introducing Saud Aljabri: OSINT, web app security and automation", css, bar + "".join(rows))
